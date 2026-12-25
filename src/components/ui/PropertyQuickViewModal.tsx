@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useId, useRef } from "react";
-import { X, ArrowUpRight, CheckCircle2, MapPin, Shield } from "lucide-react";
+import { X, ArrowUpRight, CheckCircle2, MapPin } from "lucide-react";
 import { Property, getWhatsAppUrl } from "@/data/properties";
 
 interface PropertyQuickViewModalProps {
@@ -91,12 +91,8 @@ export function PropertyQuickViewModal({
             ))}
           </div>
 
-          <div className="flex items-center justify-between text-xs text-[#0C2338]/70 bg-[#F8F5EE]/70 px-4 py-2.5 rounded-xl">
-            <span className="inline-flex items-center gap-1.5 font-medium text-[#0C2338]">
-              <Shield className="w-4 h-4 text-[#C49354]" />
-              {property.depositInfo}
-            </span>
-            <span>Furnishing: {property.furnishing}</span>
+          <div className="text-xs text-[#0C2338]/70 bg-[#F8F5EE]/70 px-4 py-2.5 rounded-xl">
+            Furnishing: {property.furnishing}
           </div>
 
           <div className="flex flex-col sm:flex-row gap-3 pt-2">

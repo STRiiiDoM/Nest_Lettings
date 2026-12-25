@@ -20,7 +20,6 @@ export interface Property {
   epcRating: string;
   councilTaxBand: string;
   availability: string;
-  depositInfo: string;
   furnishing: string;
   /** Monthly rent in GBP. null = not supplied yet (TODO: client to confirm). Adverts must show one asking rent. */
   rentPcm: number | null;
@@ -62,7 +61,6 @@ export const PROPERTIES: Property[] = [
     epcRating: "C",
     councilTaxBand: "Band B",
     availability: "Available Now",
-    depositInfo: "Protected via my|deposits",
     furnishing: "Unfurnished",
     rentPcm: null, // TODO: client to confirm
     depositAmount: null, // TODO: client to confirm
@@ -99,7 +97,6 @@ export const PROPERTIES: Property[] = [
     epcRating: "C",
     councilTaxBand: "Student Exemption Applicable",
     availability: "Available for Academic Year",
-    depositInfo: "Protected via my|deposits",
     furnishing: "Furnished",
     rentPcm: null, // TODO: client to confirm
     depositAmount: null, // TODO: client to confirm
@@ -136,7 +133,6 @@ export const PROPERTIES: Property[] = [
     epcRating: "B",
     councilTaxBand: "Band B",
     availability: "Available Now",
-    depositInfo: "Protected via my|deposits",
     furnishing: "Part-Furnished",
     rentPcm: null, // TODO: client to confirm
     depositAmount: null, // TODO: client to confirm

@@ -8,7 +8,6 @@ import {
   CheckCircle2,
   MapPin,
   MessageCircle,
-  Shield,
 } from "lucide-react";
 import { PROPERTIES, formatDeposit, formatRent, getProperty, getWhatsAppUrl } from "@/data/properties";
 import { ViewingSlotPicker } from "@/components/ui/ViewingSlotPicker";
@@ -168,7 +167,7 @@ export default async function PropertyDetailPage({ params }: PageProps) {
                 <dl className="grid grid-cols-2 gap-2.5 bg-[#FFF8EE] rounded-2xl p-3.5 border border-navy/[0.07] text-xs">
                   {[
                     { label: "Rent", value: formatRent(property) ?? "To be confirmed" },
-                    { label: "Deposit", value: formatDeposit(property) ?? "To be confirmed", note: "Protected with my deposits" },
+                    { label: "Deposit", value: formatDeposit(property) ?? "To be confirmed" },
                     { label: "Furnishing", value: property.furnishing },
                     { label: "EPC rating", value: `Band ${property.epcRating}` },
                     { label: "Council tax", value: property.councilTaxBand },
@@ -177,12 +176,6 @@ export default async function PropertyDetailPage({ params }: PageProps) {
                     <div key={f.label} className="bg-white rounded-xl p-2.5 border border-navy/[0.07]">
                       <dt className="block text-[10px] uppercase tracking-wider text-[#0C2338]/70">{f.label}</dt>
                       <dd className="font-bold text-[#0C2338] tabular-nums">{f.value}</dd>
-                      {f.note && (
-                        <dd className="mt-0.5 inline-flex items-center gap-1 text-[10px] text-[#0C2338]/70">
-                          <Shield className="w-3 h-3 text-[#805B35]" aria-hidden />
-                          {f.note}
-                        </dd>
-                      )}
                     </div>
                   ))}
                 </dl>
