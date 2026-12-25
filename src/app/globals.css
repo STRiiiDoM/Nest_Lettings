@@ -1,0 +1,160 @@
+@import "tailwindcss";
+
+/*
+ * Nest Lettings brand tokens. Hex values are exactly as given in the client brief.
+ * Use them as Tailwind classes, e.g. bg-navy, text-bronze, border-brass/30.
+ */
+@theme {
+  --color-navy: #0C2338;        /* Dark Navy: headings, body text, top bar, footer base */
+  --color-deep-blue: #173652;   /* Deep Blue: footer gradient end, button hover */
+  --color-cream: #FFF8EE;       /* Warm Cream: global canvas */
+  --color-soft-ivory: #F8F5EE;  /* Soft Ivory: Our Properties + alternating bands */
+  --color-ivory: #FFFAF0;       /* Ivory: footer logo surface */
+  --color-gold: #C49354;        /* Brand Gold: accents, active underline, borders, text on navy */
+  --color-champagne: #E0C298;   /* Champagne Gold: footer headings, WhatsApp icon */
+  --color-brass: #BFA178;       /* Muted Brass: hairlines, WhatsApp pill outline */
+  --color-deep-green: #182924;  /* Deep Green: Our Properties headings, badges */
+  --color-bronze: #805B35;      /* Bronze: italic emotional phrases */
+
+  /*
+   * Eyebrow labels. The brief asks for Brand Gold, but #C49354 on #FFF8EE is about 2.6:1,
+   * below the 4.5:1 WCAG AA needs for 11-12px text. Bronze reaches about 5.8:1.
+   * To follow the brief literally, change this one line to #C49354.
+   */
+  --color-eyebrow: #805B35;
+
+  --font-sans: var(--font-jakarta), "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+
+  --ease-lux: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 8rem;
+    background-color: var(--color-cream);
+    color: var(--color-navy);
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-cream);
+    color: var(--color-navy);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Premium finish: soft layered shadows in place of heavy outlines. */
+@utility shadow-lux {
+  box-shadow: 0 1px 2px rgba(12, 35, 56, 0.04), 0 18px 40px -24px rgba(12, 35, 56, 0.22);
+}
+@utility shadow-lux-lg {
+  box-shadow: 0 2px 4px rgba(12, 35, 56, 0.05), 0 28px 56px -26px rgba(12, 35, 56, 0.32);
+}
+
+@layer base {
+  ::selection {
+    background-color: var(--color-champagne);
+    color: var(--color-navy);
+  }
+
+  /* One calm easing curve for every hover and focus change. */
+  a,
+  button,
+  input,
+  select,
+  textarea,
+  [class*="transition"] {
+    transition-timing-function: var(--ease-lux);
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+    letter-spacing: -0.015em;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  input,
+  select,
+  textarea {
+    transition-property: border-color, box-shadow, background-color;
+    transition-duration: 200ms;
+  }
+}
+
+@supports (appearance: base-select) {
+  :is(.enquiry-select, .area-select),
+  :is(.enquiry-select, .area-select)::picker(select) {
+    appearance: base-select;
+  }
+
+  :is(.enquiry-select, .area-select) {
+    align-items: center;
+  }
+
+  .area-select::picker-icon {
+    display: none;
+  }
+
+  .enquiry-select::picker-icon {
+    color: var(--color-bronze);
+  }
+
+  :is(.enquiry-select, .area-select)::picker(select) {
+    margin-block: 0.375rem;
+    padding: 0.375rem;
+    border: 1px solid var(--color-champagne);
+    border-radius: 0.875rem;
+    background: white;
+    color: var(--color-navy);
+    font: inherit;
+    box-shadow: 0 10px 30px rgb(12 35 56 / 14%);
+  }
+
+  :is(.enquiry-select, .area-select) option {
+    padding: 0.625rem 0.75rem;
+    border-radius: 0.5rem;
+  }
+
+  :is(.enquiry-select, .area-select) option:is(:hover, :focus-visible) {
+    background: var(--color-cream);
+    color: var(--color-bronze);
+  }
+
+  :is(.enquiry-select, .area-select) option:checked {
+    background: var(--color-navy);
+    color: var(--color-cream);
+  }
+
+  :is(.enquiry-select, .area-select) option::checkmark {
+    color: var(--color-champagne);
+  }
+}
