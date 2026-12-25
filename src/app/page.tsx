@@ -39,7 +39,7 @@ export default function HomePage() {
               </span>
             </h1>
 
-            <p className="mt-5 max-w-[43rem] text-sm leading-relaxed text-pretty text-navy/80 sm:text-base">
+            <p className="mt-5 max-w-[43rem] text-sm font-bold leading-relaxed text-pretty text-navy/80 sm:text-base">
               Thoughtful lettings, lovely homes, and a local team who make moving feel a little easier.
             </p>
 
